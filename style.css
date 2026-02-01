@@ -1,0 +1,1024 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 25px 40px;
+  background: transparent;
+  transition: all 0.3s ease;
+  
+}
+
+.header a,
+.header i,
+.logo {
+  color: white;
+}
+
+.header.header-scrolled {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+
+.header.header-scrolled a,
+.header.header-scrolled i,
+.header.header-scrolled .logo {
+  color: black;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: Sacramento, cursive;
+  font-size: 36px;
+  color: white;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  justify-content: end;
+
+}
+
+.menu a {
+  text-decoration: none;
+  color: white;
+  font-family: Montserrat, sans-serif;
+  font-size: 14px;
+}
+
+.icons i {
+  color: white;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.hero {
+  height: 100vh;
+  background: url("https://c.wallhere.com/photos/3b/7e/USA_drink_food_pumpkin-1280709.jpg!d")
+              center / cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.content {
+  position: relative;
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+.premium-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.premium {
+  font-family: Sacramento, cursive;
+  font-size: 70px;
+  color: lightyellow;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 3s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.lemon {
+  position: absolute;
+  top: 7px;          
+  left: 143px;     
+  width: 20px;
+  opacity: 0;
+  transform: translateY(-60px);
+  animation: lemonDrop 2s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: 1.2s; 
+}
+
+.quality {
+  font-family: Montserrat, sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+  opacity: 0;
+  animation: fadeIn 3s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 135px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+  opacity: 0;
+  white-space: nowrap;
+  margin-bottom: 0px;
+  padding-bottom: 0%;
+  color: white;
+}
+
+.title.left {
+  transform: translateX(-260px);
+  animation: fromLeft 3s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.title.right {
+  transform: translateX(260px);
+  animation: fromRight 3s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+@keyframes fromLeft {
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fromRight {
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes lemonDrop {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu { display: none; }
+
+  .title {
+    font-size: 60px;
+    white-space: normal;
+  }
+
+  .premium {
+    font-size: 42px;
+  }
+
+  .lemon {
+    right: -20px;
+    top: -25px;
+  }
+}
+
+
+.offer-section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.section-header {
+  margin-bottom: 60px;
+}
+
+.section-header h1 {
+  font-size: 42px;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.subtitle {
+  display: inline-block;
+  margin-top: 10px;
+  font-style: italic;
+  color: grey;
+}
+
+.offer-cards {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 300px;
+  padding: 20px;
+}
+
+.card img {
+  width: 100%;
+}
+
+.card h2 {
+  margin: 20px 0 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+}
+
+.card p {
+  font-size: 14px;
+  color: darkgray;
+}
+
+.animate-up,
+.animate-left,
+.animate-right {
+  opacity: 0;
+  animation-duration: 1s;
+  animation-fill-mode: forwards;
+}
+
+.animate-up {
+  animation-name: slideUp;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-left {
+  animation-name: slideLeft;
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(-150px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-right {
+  animation-name: slideRight;
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(150px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .offer-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+.welcome-section {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.welcome-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.welcome-left {
+  flex: 1;
+  background: url("https://blog.personalizationmall.com/wp-content/uploads/2017/03/pie-1-500x500.jpg")
+              center / cover no-repeat;
+}
+
+.welcome-right {
+  position: relative;
+  padding: 100px;
+  flex: 1;
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-letter {
+  position: absolute;
+  top: -200px;
+  left: 150px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 600px;
+  font-style: italic;
+  font-weight: 700;
+
+  color: black;
+  opacity: 0.05; 
+
+  line-height: 1;
+  pointer-events: none;
+}
+
+.welcome-title {
+  font-size: 36px;
+  font-family: "Cormorant Garamond", serif;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-text {
+  font-size: 15px;
+  color: darkgray;
+  line-height: 1.7;
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+  position: relative;
+  z-index: 2;
+}
+
+.animate-left,
+.animate-fade {
+  opacity: 0;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+}
+
+.animate-left {
+  animation-name: slideInLeft;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-120px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade {
+  animation-name: fadeIn;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .welcome-container {
+    flex-direction: column;
+  }
+
+  .welcome-right {
+    padding: 60px 30px;
+  }
+}
+
+.chef-section {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.chef-row {
+  display: flex;
+  min-height: 100vh;
+}
+
+.chef-content {
+  flex: 1;
+  position: relative;
+  padding: 120px 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+}
+
+.bg-symbol {
+  position: absolute;
+  top: 40px;
+  left: 220px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 600px;
+  font-style: italic;
+  font-weight: 700;
+
+  color: black;
+  opacity: 0.05;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.chef-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
+  font-weight: 600;
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 2;
+}
+
+.chef-text {
+  font-size: 20px;
+  color: darkgray;
+  line-height: 1.;
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 2;
+}
+
+.chef-btn {
+  align-self: flex-end;
+  padding: 14px 38px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+  position: relative;
+  z-index: 2;
+}
+
+.chef-image {
+  flex: 1;
+  background-image: url("https://rare-gallery.com/uploads/posts/269045-wallpaper-1080-2340.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 600px) {
+  .chef-row {
+    flex-direction: column;
+  }
+
+  .chef-content {
+    text-align: center;
+    padding: 80px 40px;
+  }
+
+  .chef-btn {
+    align-self: center;
+  }
+
+  .bg-symbol {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .chef-image {
+    min-height: 60vh;
+  }
+}
+
+.team-section {
+  padding: 100px 60px;
+  text-align: center;
+  background: white;
+}
+
+.team-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.team-divider {
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.team-divider span {
+  font-style: italic;
+  color: grey;
+  padding: 0 15px;
+  background: white;
+  position: relative;
+  z-index: 2;
+}
+
+.team-divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 1px;
+  background: lightgray;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.team-row {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  width: 260px;
+  text-align: center;
+}
+
+.team-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-image img {
+  width: 100%;
+  display: block;
+}
+
+.team-image .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: 0.3s ease;
+}
+
+.team-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  margin: 20px 0 5px;
+}
+
+.role {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: gray;
+  margin-bottom: 15px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.desc {
+  font-size: 14px;
+  font-family: "Montserrat", sans-serif;
+  color: darkgrey;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .team-row {
+    gap: 40px;
+  }
+}
+
+.menu-bg-top {
+  width: 100%;
+  height: 700px;
+  background-image: url("https://shotkit.com/wp-content/uploads/2020/11/How-to-get-into-photography-012.jpg");
+  background-size: 120%;
+  background-position: center 110%;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.menu-bg-container,
+.menu-bg-row,
+.menu-bg-column,
+.menu-bg-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.menu-card-section {
+  position: relative;
+  margin-top: -350px; 
+  z-index: 10;
+}
+
+.menu-card {
+  max-width: 1100px;
+  margin: auto;
+  background: white;
+  border-radius: 14px;
+  padding: 140px 90px 120px;
+
+  box-shadow: 0 35px 90px rgba(0,0,0,0.15);
+
+  
+  transform: translateY(120px);
+  opacity: 0;
+  animation: slideUp 1.4s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+
+.menu-bg-bottom {
+  height: 1000px;
+  margin-top: -500px;
+
+  background-image: url("https://jevelin.shufflehound.com/foodie/wp-content/uploads/sites/17/2018/01/Layer-0-copy-3.png");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 90px;
+}
+
+.menu-header h2 {
+  font-size: 42px;
+  margin: 20px 0 10px;
+}
+
+.menu-subtitle {
+  font-size: 14px;
+  color: lightmediumgray;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.menu-column h3 {
+  color: orange;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+.menu-item {
+  margin-bottom: 40px;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.menu-item p {
+  font-size: 14px;
+  color: darkgray;
+  margin-top: 8px;
+}
+
+.menu-button {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.menu-button a {
+  padding: 18px 40px;
+  border-radius: 50px;
+  border: 1px solid darkgray;
+  text-decoration: none;
+  color: darkgray;
+  font-size: 14px;
+}
+
+@keyframes slideUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonial-btn {
+    display: none;
+  }
+
+}
+
+.testimonial-section {
+    background: #ffffff;
+}
+
+.divider span {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: grey;
+}
+
+.testimonial-box {
+    max-width: 700px;
+    background: white;
+    padding: 40px;
+    position: relative;
+}
+
+.testimonial-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+}
+
+.testimonial-text {
+    font-size: 16px;
+    color: darkgray;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.role {
+    font-size: 14px;
+    color: gray;
+}
+
+.quote-icon {
+    font-size: 3rem
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(2);
+}
+
+.reservation-bg {
+    position: relative;
+    background-image: url('https://unblast.com/wp-content/uploads/2020/02/Kitchen-Poster-Mockup-2-1-1536x1097.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 120px 0;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.floating-card {
+    position: relative;
+    background: white;
+    padding: 60px 50px;
+    max-width: 1200px;
+    margin: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    z-index: 2;
+    border-radius: 10px;
+
+    transform: translateY(120px);
+    opacity: 0;
+    animation: slideUp 1.4s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+
+.main-heading {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.divider {
+    margin-bottom: 40px;
+}
+
+.divider span {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: gray;
+}
+
+.reservation-form input,
+.reservation-form select {
+    border: none;
+    border-bottom: 2px solid lightgray;
+    border-radius: 0;
+    background: transparent;
+    padding: 14px 5px;
+}
+.reservation-form input:focus,
+.reservation-form select:focus {
+    outline: none;
+    border-bottom-color: red;
+}
+
+.btn-book {
+    display: inline-block;
+    padding: 14px 36px;
+    background: black;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-book:hover {
+    background: gray;
+}
+
+@keyframes slideUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+    .floating-card {
+        padding: 40px 25px;
+    }
+
+    .main-heading {
+        font-size: 32px;
+    }
+}
+
+.contact-exact {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.contact-left {
+    width: 50%;
+    background: white;
+    padding: 100px 80px;
+    box-sizing: border-box;
+}
+
+.contact-left h2 {
+    font-family: serif;
+    font-size: 38px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.hours .row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: darkgray;
+}
+
+.hours hr {
+    border: none;
+    border-bottom: 1px solid lightgray;
+    margin: 20px 0 40px;
+}
+
+.address {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.address h4 {
+    margin-top: 35px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.address p {
+    margin: 0;
+    color: darkgray;
+}
+
+.contact-right {
+    width: 50%;
+}
+
+.contact-right iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@media (max-width: 600px) {
+    .contact-exact {
+        flex-direction: column;
+    }
+
+    .contact-left,
+    .contact-right {
+        width: 100%;
+    }
+
+    .contact-left {
+        padding: 60px 30px;
+    }
+
+    .contact-right iframe {
+        height: 400px;
+    }
+}
+
+.footer {
+    background: #111;
+    color: gray;
+    padding: 25px 0;
+    font-size: 14px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    height: 100px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col.center {
+    text-align: center;
+}
+
+.footer-col.right {
+    text-align: right;
+}
+
+.footer-logo {
+    max-height: 60px;
+}
+
+.footer a {
+    color: lightmediumgray;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.social {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    text-align: center;
+    border: 1px solid darkgray;
+    border-radius: 50%;
+    margin-left: 8px;
+    font-size: 13px;
+}
+
+.social:hover {
+    background: white;
+    color: #111;
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footer-col,
+    .footer-col.right,
+    .footer-col.center {
+        text-align: center;
+    }
+}
